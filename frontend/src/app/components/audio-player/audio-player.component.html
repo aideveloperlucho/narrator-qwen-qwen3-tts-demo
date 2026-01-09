@@ -1,0 +1,69 @@
+<div class="audio-player" *ngIf="audioUrl && audioBlobUrl">
+  <div class="waveform-container">
+    <div class="waveform-visualization">
+      <div class="waveform-bar" *ngFor="let bar of waveformBars" [style.height.%]="bar"></div>
+    </div>
+    <div class="time-display">
+      <span class="current-time">{{ formatTime(currentTime) }}</span>
+      <span class="duration">{{ formatTime(duration) }}</span>
+    </div>
+  </div>
+
+  <audio #audioElement [src]="audioBlobUrl" style="display: none;"></audio>
+
+  <div class="controls">
+    <div class="control-group">
+      <button class="control-btn" (click)="setVolume(volume - 0.1)" title="Decrease volume">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>
+      
+      <button class="control-btn playback-speed" (click)="setPlaybackRate(playbackRate === 1 ? 1.5 : playbackRate === 1.5 ? 2 : 1)">
+        {{ playbackRate }}x
+      </button>
+      
+      <button class="control-btn" (click)="rewind()" title="Rewind 10s">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polygon points="11 19 2 12 11 5 11 19"/>
+          <polygon points="22 19 13 12 22 5 22 19"/>
+        </svg>
+      </button>
+      
+      <button class="control-btn play-btn" (click)="togglePlay()" [title]="isPlaying ? 'Pause' : 'Play'">
+        <svg *ngIf="!isPlaying" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <svg *ngIf="isPlaying" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16"/>
+          <rect x="14" y="4" width="4" height="16"/>
+        </svg>
+      </button>
+      
+      <button class="control-btn" (click)="fastForward()" title="Fast forward 10s">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polygon points="13 19 22 12 13 5 13 19"/>
+          <polygon points="2 19 11 12 2 5 2 19"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="secondary-controls">
+      <button class="control-btn download-btn" (click)="download()" title="Download">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" (click)="onProgressBarClick($event)" #progressBar>
+      <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+    </div>
+  </div>
+</div>
+

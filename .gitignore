@@ -1,0 +1,25 @@
+node_modules/
+temp/*.wav
+.env
+*.log
+
+# Backend
+backend/node_modules/
+backend/temp/*.wav
+backend/.env
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.env
+frontend/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+

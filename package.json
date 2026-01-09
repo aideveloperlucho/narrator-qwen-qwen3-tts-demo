@@ -1,0 +1,25 @@
+{
+  "name": "gradio-tts-client",
+  "version": "1.0.0",
+  "description": "Node.js client for HuggingFace Gradio Queue API TTS generation",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "tts",
+    "gradio",
+    "huggingface",
+    "text-to-speech"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "eventsource": "^2.0.2",
+    "dotenv": "^16.4.5"
+  }
+}

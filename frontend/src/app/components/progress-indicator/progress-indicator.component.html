@@ -1,0 +1,8 @@
+<div class="progress-container" *ngIf="status === 'queued' || status === 'processing'">
+  <div class="progress-bar">
+    <div class="progress-fill" [style.width.%]="progress"></div>
+  </div>
+  <p class="progress-message">{{ message }}</p>
+  <p class="progress-percentage">{{ progress }}%</p>
+</div>
+

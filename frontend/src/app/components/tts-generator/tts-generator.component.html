@@ -1,0 +1,80 @@
+<div class="tts-generator">
+  <div class="form-container">
+    <h1 class="title">Text to Speech Generator</h1>
+    
+    <div class="form-group">
+      <label for="text-input">Text to Convert</label>
+      <textarea
+        id="text-input"
+        class="text-input"
+        [(ngModel)]="text"
+        rows="6"
+        placeholder="Enter the text you want to convert to speech..."
+        [disabled]="isGenerating"
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="voice-select">Voice</label>
+        <select
+          id="voice-select"
+          class="select-input"
+          [(ngModel)]="selectedVoice"
+          [disabled]="isGenerating"
+        >
+          <option *ngFor="let voice of voices" [value]="voice">{{ voice }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="language-select">Language</label>
+        <select
+          id="language-select"
+          class="select-input"
+          [(ngModel)]="selectedLanguage"
+          [disabled]="isGenerating"
+        >
+          <option value="Auto / 自动">Auto / 自动</option>
+          <option value="中文">中文</option>
+          <option value="English">English</option>
+          <option value="日本語">日本語</option>
+          <option value="한국어">한국어</option>
+          <option value="Español">Español</option>
+          <option value="Français">Français</option>
+          <option value="Deutsch">Deutsch</option>
+          <option value="Italiano">Italiano</option>
+          <option value="Português">Português</option>
+          <option value="Русский">Русский</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        class="generate-btn"
+        (click)="generate()"
+        [disabled]="isGenerating || !text.trim()"
+      >
+        {{ isGenerating ? 'Generating...' : 'Generate Audio' }}
+      </button>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <app-progress-indicator
+      *ngIf="isGenerating"
+      [progress]="getProgress()"
+      [status]="currentJob?.status || 'processing'"
+      [message]="getStatusMessage()"
+    ></app-progress-indicator>
+
+    <app-audio-player
+      *ngIf="audioUrl && !isGenerating"
+      [audioUrl]="audioUrl"
+    ></app-audio-player>
+  </div>
+</div>
+
